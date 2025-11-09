@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "created_at": 1762719272.8477523,
+    "last_run": 1762720597.7213495,
+    "updated_at": 1762720598.0667555
+  },
+  "targets": {
+    "gloriya_news": {
+      "index": 13,
+      "success": 13,
+      "failure": 0,
+      "completed": false,
+      "recent_usernames": [
+        "@. С_М_М. 0000",
+        "𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫 𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫",
+        "+99897 900 57 50",
+        "Одилжонов",
+        "Xolmuminova Dilrabo",
+        "@Mudz4n",
+        "て",
+        "Исмоил Хужа",
+        "BEK",
+        "𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫 𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫 𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫 𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫"
+      ],
+      "last_started": 1762719272.8481681,
+      "wait_until": 1762721731.909297
+    },
+    "NAMANGAN_TOSHKENT_UYCHI_CHORTOQ1": {
+      "index": 4,
+      "success": 4,
+      "failure": 0,
+      "completed": false,
+      "recent_usernames": [
+        "@iamminoone",
+        "@sanjarbek_urmonov",
+        "@muhammadqobil1",
+        "@Asherzod1"
+      ],
+      "last_started": 1762720034.0191815,
+      "wait_until": 1762721732.066751
+    }
+  }
+}

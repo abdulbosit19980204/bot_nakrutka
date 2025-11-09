@@ -1,0 +1,13 @@
+# Virtual environments
+.venv/
+
+# Python cache
+__pycache__/
+
+# Telethon session files
+export_members_session.session*
+
+# Local environment and output files
+.env
+members.csv
+

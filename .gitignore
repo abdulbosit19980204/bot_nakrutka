@@ -6,8 +6,15 @@ __pycache__/
 
 # Telethon session files
 export_members_session.session*
+telegram_control/sessions/
+telegram_control/media/
 
 # Local environment and output files
 .env
 members.csv
+invite_progress.json
+telegram_control/db.sqlite3
 
+# Next.js build artifacts
+dashboard_frontend/.next/
+dashboard_frontend/node_modules/

@@ -1,0 +1,153 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<section class="grid">
+  <article class="card">
+    <h2>Summary</h2>
+    <div class="summary" id="summary-cards">
+      <div class="summary__item">
+        <span class="summary__label">Accounts</span>
+        <span class="summary__value" data-metric="total_accounts">-</span>
+      </div>
+      <div class="summary__item">
+        <span class="summary__label">Active Jobs</span>
+        <span class="summary__value" data-metric="active_jobs">-</span>
+      </div>
+      <div class="summary__item">
+        <span class="summary__label">Pending Jobs</span>
+        <span class="summary__value" data-metric="pending_jobs">-</span>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <h2>Recent Invites</h2>
+    <ul class="list" id="recent-invites">
+      <li class="list__empty">Loading…</li>
+    </ul>
+  </article>
+</section>
+
+<section class="card chart-card">
+  <h2>Job Progress</h2>
+  <canvas id="jobs-chart" height="120"></canvas>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h2>Quick Actions</h2>
+    <div class="quick-actions">
+      <form method="post" action="{% url 'dashboard-run-task' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-primary w-full">Queue Debug Task</button>
+      </form>
+      <p class="text-muted">
+        Trigger a sample Celery task to verify workers and observe notifications.
+      </p>
+
+      <form method="post" action="{% url 'dashboard-execute-job' 0 %}" class="quick-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="start" />
+        <label for="export-job-select">Run Export Job</label>
+        <select id="export-job-select" name="job_id" required>
+          <option value="" disabled selected>Choose export job</option>
+          {% for job in export_jobs %}
+            <option value="{{ job.id }}">{{ job.name }}</option>
+          {% empty %}
+            <option disabled>No export jobs available</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn-secondary">Run Export</button>
+      </form>
+
+      <form method="post" action="{% url 'dashboard-execute-job' 0 %}" class="quick-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="start" />
+        <label for="invite-job-select">Run Invite Job</label>
+        <select id="invite-job-select" name="job_id" required>
+          <option value="" disabled selected>Choose invite job</option>
+          {% for job in invite_jobs %}
+            <option value="{{ job.id }}">{{ job.name }}</option>
+          {% empty %}
+            <option disabled>No invite jobs available</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn-secondary">Run Invite</button>
+      </form>
+
+      <p class="text-muted">
+        <a href="/api/docs/" class="text-link">Open API documentation</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Queued Jobs</h2>
+    {% if jobs %}
+    <div class="table-wrapper">
+      <table class="jobs-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Accounts</th>
+            <th>Targets</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+          <tr>
+            <td>
+              <div class="job-name">{{ job.name }}</div>
+              {% if job.source_channel %}
+              <div class="job-meta">Source: {{ job.source_channel.input_identifier }}</div>
+              {% endif %}
+            </td>
+            <td>{{ job.get_job_type_display }}</td>
+            <td>
+              <span class="badge badge--{{ job.status }}">{{ job.get_status_display }}</span>
+            </td>
+            <td>
+              {% for account in job.telegram_accounts.all %}
+                <div class="job-meta">{{ account.name }}</div>
+              {% empty %}
+                <div class="job-meta">—</div>
+              {% endfor %}
+            </td>
+            <td>
+              {% for target in job.target_channels.all %}
+                <div class="job-meta">{{ target.input_identifier }}</div>
+              {% empty %}
+                <div class="job-meta">—</div>
+              {% endfor %}
+            </td>
+            <td class="jobs-actions">
+              <form method="post" action="{% url 'dashboard-execute-job' job.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="start">
+                <button type="submit" class="btn-secondary">Run</button>
+              </form>
+              <form method="post" action="{% url 'dashboard-execute-job' job.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="resume">
+                <button type="submit" class="btn-secondary">Resume</button>
+              </form>
+              <form method="post" action="{% url 'dashboard-execute-job' job.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="cancel">
+                <button type="submit" class="btn-danger">Cancel</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p style="color:rgba(226,232,240,0.6);">No jobs created yet.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}
+

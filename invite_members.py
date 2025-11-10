@@ -375,26 +375,38 @@ async def resolve_member_input_user(
     member: MemberRecord,
     cache: Dict[int, Optional[InputUser]],
 ) -> Optional[InputUser]:
-    if member.access_hash is not None:
-        return InputUser(member.user_id, member.access_hash)
-
     if member.user_id in cache:
         return cache[member.user_id]
 
-    try:
-        entity = await client.get_input_entity(member.user_id)
-    except (RPCError, ValueError):
-        cache[member.user_id] = None
-        return None
+    if member.access_hash is not None and member.access_hash > 0:
+        try:
+            peer = InputUser(member.user_id, member.access_hash)
+            cache[member.user_id] = peer
+            return peer
+        except ValueError:
+            pass
 
-    if isinstance(entity, InputUser):
-        cache[member.user_id] = entity
-        return entity
+    lookup_keys: List[object] = []
+    if member.username:
+        lookup_keys.append(member.username)
+    if member.phone:
+        lookup_keys.append(member.phone)
+    lookup_keys.append(member.user_id)
 
-    if hasattr(entity, "user_id") and hasattr(entity, "access_hash"):
-        resolved = InputUser(entity.user_id, entity.access_hash)
-        cache[member.user_id] = resolved
-        return resolved
+    for key in lookup_keys:
+        try:
+            entity = await client.get_input_entity(key)
+        except (RPCError, ValueError):
+            continue
+
+        if isinstance(entity, InputUser):
+            cache[member.user_id] = entity
+            return entity
+
+        if hasattr(entity, "user_id") and hasattr(entity, "access_hash"):
+            resolved = InputUser(entity.user_id, entity.access_hash)
+            cache[member.user_id] = resolved
+            return resolved
 
     cache[member.user_id] = None
     return None
